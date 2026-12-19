@@ -12,6 +12,12 @@ dist
 dist-ssr
 *.local
 
+# Environment & sensitive data
+.env
+.env.*
+!.env.example
+server/data/students.csv
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
