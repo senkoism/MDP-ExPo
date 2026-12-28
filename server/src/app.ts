@@ -1,31 +1,25 @@
 import cors from 'cors';
-import express from 'express';
+import express, { type Express, type Request, type Response } from 'express';
 import helmet from 'helmet';
 import { env } from './config/env.js';
-import { errorHandler } from './middleware/errorHandler.js';
+import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 
-export const createApp = (): express.Express => {
+export function createApp(): Express {
   const app = express();
+  app.set('trust proxy', 1);
 
   app.use(helmet());
-  app.use(
-    cors({
-      origin: env.clientUrl,
-      credentials: true,
-    }),
-  );
-  app.use(express.json());
+  app.use(cors({ origin: env.clientUrl, credentials: true }));
+  app.use(express.json({ limit: '1mb' }));
   app.use(express.urlencoded({ extended: true }));
 
-  app.get('/api/health', (_req, res) => {
-    res.json({
-      success: true,
-      data: { status: 'ok' },
-    });
-  });
+  const healthHandler = (_req: Request, res: Response): void => {
+    res.json({ success: true, data: { status: 'ok', timestamp: new Date().toISOString() } });
+  };
+  app.get('/health', healthHandler);
+  app.get('/api/health', healthHandler);
 
+  app.use(notFoundHandler);
   app.use(errorHandler);
-
   return app;
-};
-
+}

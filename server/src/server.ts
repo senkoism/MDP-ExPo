@@ -1,17 +1,24 @@
 import { createApp } from './app.js';
-import { connectDb } from './config/db.js';
+import { connectDB } from './config/db.js';
 import { env } from './config/env.js';
+import { setServers } from 'node:dns';
 
-const startServer = async (): Promise<void> => {
-  await connectDb();
+async function start(): Promise<void> {
+  setServers(['8.8.8.8']);
+
+  if (env.mongoUri) {
+    await connectDB();
+  } else {
+    console.warn('MONGODB_URI is empty; starting server without a database connection.');
+  }
+
   const app = createApp();
-
   app.listen(env.port, () => {
-    console.log(`Server running on http://localhost:${env.port}`);
+    console.log(`MDP-ExPo server listening on http://localhost:${env.port}`);
   });
-};
+}
 
-startServer().catch((err: unknown) => {
+start().catch((err: unknown) => {
   console.error('Failed to start server:', err);
   process.exit(1);
 });
