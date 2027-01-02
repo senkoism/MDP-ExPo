@@ -6,12 +6,9 @@ import {
   Share2,
   Star,
 } from 'lucide-react';
-
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-
 import { mapApiComment, mapApiPost } from '../api/mappers';
-
 import {
   createCommentApi,
   deleteCommentApi,
@@ -19,24 +16,13 @@ import {
   getPostRepoApi,
   listCommentsApi,
 } from '../api/posts';
-
 import { ActionButton } from '../components/ActionButton';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { EmptyState } from '../components/EmptyState';
 import { LinkCard } from '../components/LinkCard';
-
-import {
-  LoginPrompt,
-  type LoginPromptAction,
-} from '../components/LoginPrompt';
-
-import { PageHeader } from '../components/PageHeader';
-
-import {
-  PostItemSkeleton,
-  PostTypeIcon,
-} from '../components/PostItem';
-
+import { LoginPrompt, type LoginPromptAction} from '../components/LoginPrompt';
+import { PageHeader} from '../components/PageHeader';
+import { PostItemSkeleton, PostTypeIcon } from '../components/PostItem';
 import { RightRail } from '../components/RightRail';
 import { UserAvatar } from '../components/UserAvatar';
 import { Badge } from '../components/ui/badge';
